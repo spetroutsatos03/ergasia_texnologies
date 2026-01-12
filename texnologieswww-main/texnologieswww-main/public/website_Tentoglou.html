@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Βιογραφία Μίλτος Τεντόγλου</title>
+  <style>
+    *{
+      box-sizing: border-box ;
+      margin: 0 ; 
+      padding : 0 ;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      grid-template-areas:
+        "header header"
+        "nav nav"
+        "aside main"
+        "footer footer";
+      grid-template-columns: 1fr 3fr;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 10px;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      
+      grid-area: header;
+      background-color: #0c2f53;
+      padding: 30px;
+      color:white ;
+       
+      text-align: center;
+    }
+
+    header div {
+      position: absolute;
+      top: 2px;
+      left: 20px;  
+    }
+
+    nav {
+      
+      grid-area: nav;
+      background-color: #333;
+      padding: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    nav ul {
+      float: left;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      padding: 10px 15px;
+      border-radius: 5px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      background-color: #094c69;
+      color: white;
+      text-decoration: none;
+    }
+
+    aside {
+      
+      grid-area: aside;
+      background-color: #f9f9f9;
+      padding: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    
+
+
+    aside ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    aside ul li {
+      margin: 18px 0;
+    }
+
+    aside ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    aside ul li a:hover {
+      color: #4CAF50;
+    }
+
+    main {
+      grid-area: main;
+      background-color: #fff;
+      padding: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      
+    }
+
+    footer {
+      grid-area: footer;
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    nav ul li a.active {
+      background-color: #4CAF50;
+    }
+
+    .gallery-container {
+    display: flex; 
+    gap: 20px; 
+    justify-content: center; 
+    flex-wrap: wrap; 
+}
+
+.photo-container {
+    position: relative;
+    padding: 20px; 
+    border-radius: 10px; 
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 40px;
+    width: 500px;        /* ίδιο πλάτος */
+    height: 400px; 
+}
+
+.photo-container img {
+    max-width: 100%; 
+    height: 100%; 
+    display: block; 
+    object-fit: fill;
+}
+    
+table {
+    width: 100%;
+    border-collapse: collapse; 
+  }
+
+  th, td {
+    padding: 12px; 
+    text-align: left; 
+    border: 1px solid #ddd; 
+  }
+
+  th {
+    color: white;
+    background-color: #1c005f; 
+    font-weight: bold; 
+  }
+
+  tr:nth-child(even) {
+    background-color: #f9f9f9; 
+  }
+
+  tr:hover {
+    background-color: #f1f1f1; 
+  }
+
+
+
+
+/* Στυλ για τη Διαχείριση */
+#admin-menu {
+  margin-top: 30px;
+}
+
+#admin-menu ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+#admin-menu ul li {
+  margin: 10px 0;
+}
+
+#admin-menu ul li a {
+  text-decoration: none;
+  color: #1c005f;
+  font-size: 1.2em;
+  padding: 10px;
+  display: block;
+}
+
+#admin-menu ul li a:hover {
+  background-color: #4CAF50;
+  color: white;
+}
+
+
+#login-form, #exhibitions-management, #links-management {
+  margin-left: 250px;
+  padding: 20px;
+  width: 100%;
+  max-width: 400px;
+  background-color: #f9f9f9;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#login-form h3 {
+  text-align: center;
+  color: #333;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+  background-color: #fff;
+}
+
+.form-group input:focus {
+  border-color: #007BFF;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+
+.logout-btn {
+  font-size: 12px; 
+  padding: 8px 16px; 
+  background-color: #ff4d4d; 
+  color: white; 
+  border: none; 
+  border-radius: 5px; 
+  cursor: pointer; 
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); 
+  transition: background-color 0.3s ease; 
+}
+
+
+.logout-btn:hover {
+  background-color: #e63939; 
+}
+
+
+#logout-container {
+  position: fixed; 
+  bottom: 20px; 
+  right: 20px; 
+  z-index: 100; 
+}
+
+
+@media (max-width: 768px) {
+  .logout-btn {
+    font-size: 10px; 
+    padding: 6px 12px; 
+  }
+}
+
+/* Απόκρυψη τμημάτων */
+.hidden {
+  display: none;
+}
+
+/* Στυλ για responsive εμφάνιση */
+@media (max-width: 600px) {
+  #login-form, #exhibitions-management, #links-management {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+}
+
+      
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Μιλτιάδης Τεντόγλου</h1>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="#" onclick="showSubsection('biography')">Βιογραφία</a></li>
+      <li><a href="#" onclick="showSubsection('photos')">Φωτογραφίες</a></li>
+      <li><a href="#" onclick="showSubsection('exhibitions')">Διακρίσεις</a></li>
+      <li><a href="#" onclick="showSubsection('links')">Σύνδεσμοι</a></li>
+      <li><a href="#" onclick="showSubsection('admin')">Διαχείριση</a></li>
+    </ul>
+  </nav>
+  <aside id="sidebar">
+    <div id="biography-menu" class="hidden">
+      <h3>Υποκατηγορίες Βιογραφίας</h3>
+      <ul>
+        <li><a href="#" onclick="showSubsection('early-life')">Πρώτα Χρόνια</a></li>
+        <li><a href="#" onclick="showSubsection('career')">Αθλητική πορεία</a></li>
+        <li><a href="#" onclick="showSubsection('today')">Σήμερα</a></li>
+      </ul>
+    </div>
+    <div id = "photos-menu" class="hidden">
+      <h3>Kατηγορίες Φωτογραφιών</h3>
+      <ul>
+        <li><a href="#" onclick="showSubsection('olympiacoi')">Ολυμπιακοι αγώνες</a></li>
+        <li><a href="#" onclick="showSubsection('pagkosmia')">Παγκόσμια αγώνες</a></li>
+        <li><a href="#" onclick="showSubsection('prwsopikh')">Προσωπική ζωή</a></li>
+      </ul>
+    </div>
+    <div id="exhibitions-menu" class="hidden">
+      <h3>Όλες Οι διακρίσεις</h3>
+    </div>
+    <div id="links-menu" class="hidden">
+      <ul>
+        <li><a href="#" onclick="showSubsection('sundesmoi')">Διαδυκτιακοί Σύνδεσμοι</a></li>
+      </ul>
+    </div>
+    <div id="admin-menu" class="hidden">
+      <h3>Διαχείριση</h3>
+      <ul>
+        <li><a href="#" onclick="showSubsection('login')">Σύνδεση</a></li>
+        <li><a href="#" onclick="showSubsection('logout')">Αποσύνδεση</a></li>
+        <li id="exhibitions-management-link" class="hidden">
+          <a href="#" onclick="showSubsection('exhibitions-management')">Διαχείριση Εκθέσεων</a>
+        </li>
+        <li id="links-management-link" class="hidden">
+          <a href="#" onclick="showSubsection('links-management')">Διαχείριση Συνδέσμων</a>
+        </li>
+      </ul>
+    </div>
+    
+  </aside>
+
+  <main id="main-content">
+    <section id="biography" class="hidden">
+      <h2>Βιογραφία</h2>
+      <p>
+        Ο Μίλτος Τεντόγλου γεννήθηκε στις 18 Μαρτίου 1998 στα Γρεβενά. 
+        Από μικρή ηλικία έδειξε ιδιαίτερη αγάπη για τον αθλητισμό και συμμετείχε σε διάφορες αθλητικές δραστηριότητες 
+        στο σχολείο και στην τοπική κοινωνία. Αρχικά ασχολήθηκε με το ποδόσφαιρο, όμως σύντομα το ενδιαφέρον του στράφηκε 
+        στον στίβο, όπου φάνηκε το φυσικό του ταλέντο. Κατά τα εφηβικά του χρόνια ξεκίνησε συστηματικές προπονήσεις και 
+        εντάχθηκε σε αθλητικό σύλλογο, όπου οι προπονητές του αναγνώρισαν τις ικανότητές του στο άλμα εις μήκος. 
+        Με επιμονή, πειθαρχία και συνεχή προσπάθεια, άρχισε να ξεχωρίζει σε τοπικούς και πανελλήνιους αγώνες,
+        θέτοντας τις βάσεις για τη μετέπειτα επιτυχημένη αθλητική του πορεία.
+      </p>
+    </section>
+    <section id="early-life" class="hidden">
+      <h2>Τα πρώτα χρόνια </h2>
+      <p>
+        Ο Μίλτος Τεντόγλου γεννήθηκε στις 18 Μαρτίου 1998 στα Γρεβενά. 
+        Από μικρή ηλικία έδειξε ιδιαίτερη αγάπη για τον αθλητισμό και συμμετείχε σε διάφορες αθλητικές δραστηριότητες 
+        στο σχολείο και στην τοπική κοινωνία. Αρχικά ασχολήθηκε με το ποδόσφαιρο, όμως σύντομα το ενδιαφέρον του στράφηκε 
+        στον στίβο, όπου φάνηκε το φυσικό του ταλέντο. Κατά τα εφηβικά του χρόνια ξεκίνησε συστηματικές προπονήσεις και 
+        εντάχθηκε σε αθλητικό σύλλογο, όπου οι προπονητές του αναγνώρισαν τις ικανότητές του στο άλμα εις μήκος. 
+        Με επιμονή, πειθαρχία και συνεχή προσπάθεια, άρχισε να ξεχωρίζει σε τοπικούς και πανελλήνιους αγώνες,
+        θέτοντας τις βάσεις για τη μετέπειτα επιτυχημένη αθλητική του πορεία.
+      </p>
+    </section>
+    <section id="career" class="hidden">
+      <h2>Αθλητική πορεία</h2>
+      <p>
+          Η αθλητική πορεία του Μίλτου Τεντόγλου χαρακτηρίζεται από συνεχή εξέλιξη και 
+          σημαντικές επιτυχίες στον χώρο του στίβου. Από τα πρώτα του βήματα στο άλμα εις μήκος, 
+          έδειξε σταθερή πρόοδο και υψηλό αγωνιστικό επίπεδο. Με τη συμμετοχή του σε πανελλήνια πρωταθλήματα, 
+          κατάφερε να ξεχωρίσει και να καθιερωθεί ως ένας από τους κορυφαίους Έλληνες αθλητές της γενιάς του. 
+          Η διεθνής του αναγνώριση ήρθε μέσα από τις συμμετοχές του σε ευρωπαϊκά και παγκόσμια πρωταθλήματα, 
+          όπου πέτυχε σπουδαίες διακρίσεις και κατέκτησε μετάλλια. Η κορυφαία στιγμή της καριέρας του ήταν η 
+          κατάκτηση του χρυσού μεταλλίου στους Ολυμπιακούς Αγώνες, επιβεβαιώνοντας τη θέση του ανάμεσα στους 
+          κορυφαίους αθλητές παγκοσμίως στο άλμα εις μήκος. Η αγωνιστική του σταθερότητα, η τεχνική αρτιότητα και
+          η ψυχραιμία του σε κρίσιμες στιγμές τον καθιστούν πρότυπο αθλητή και σημείο αναφοράς για τον ελληνικό στίβο.
+      </p>
+    </section>
+    <section id="today" class="hidden">
+      <h2>Σήμερα</h2>
+      <p>
+        Σήμερα, ο Μίλτος Τεντόγλου αποτελεί έναν από τους κορυφαίους αθλητές του παγκόσμιου στίβου στο άλμα εις μήκος. 
+        Συνεχίζει να αγωνίζεται σε κορυφαίες διεθνείς διοργανώσεις, εκπροσωπώντας την Ελλάδα με συνέπεια και υψηλό 
+        αγωνιστικό επίπεδο. Οι επιδόσεις του τον κατατάσσουν σταθερά ανάμεσα στους καλύτερους αθλητές του αγωνίσματος, 
+        με διακρίσεις σε ευρωπαϊκά, παγκόσμια και ολυμπιακά πρωταθλήματα. Παρά τις μεγάλες επιτυχίες του, διακρίνεται 
+        για τη σοβαρότητα, την αφοσίωση και την προσήλωσή του στους στόχους του. Με συνεχή προπόνηση και επαγγελματισμό, 
+        θέτει νέους στόχους και επιδιώκει τη διαρκή βελτίωση, αποτελώντας πρότυπο
+        για τη νέα γενιά αθλητών και σημαντικό εκπρόσωπο του ελληνικού αθλητισμού στη διεθνή σκηνή.
+      </p>
+    </section>
+    <section id="paintings" class="hidden">
+      <h2>Φτογραφίες</h2>
+      <p>Επιλέξτε την κατηγορία φωτογραφιών που επιθυμείτε.</p>
+    </section>
+    <section id="olympiacoi" class="hidden">
+      <h2 style="padding-bottom: 10px;">Ολυμπιακοί αγώνες</h2>
+      <div class="gallery-container">
+        <div class="photo-container">
+          <img src="images/αρχείο λήψης (1).jpg">
+       </div>
+       <div class="photo-container">
+        <img src="images/αρχείο λήψης (2).jpg">
+       </div>
+       <div class="photo-container">
+          <img src="images/αρχείο λήψης (5).jpg">
+        </div>
+      </div>
+    </section>
+    <section id="pagkosmia" class="hidden">
+      <h2 style="padding-bottom: 10px;">Παγκόσμια πρωταθλήματα</h2>
+      <div class="gallery-container">
+        <div class="photo-container">
+          <img src="images/αρχείο λήψης (3).jpg">
+        </div>
+        <div class="photo-container">
+          <img src="images/αρχείο λήψης (4).jpg">
+        </div>
+        <div class="photo-container">
+          <img src="images/αρχείο λήψης (6).jpg">
+        </div>
+      </div>
+    </section>
+    <section id="prwsopikh" class="hidden">
+      <h2 style="padding-bottom: 10px;">Προσωπική ζωή</h2>
+      <div class="gallery-container">
+        <div class="photo-container">
+          <img src="images/mitlos-large.webp">
+        </div>
+        <div class="photo-container">
+          <img src="images/6672ad94c95a0.jpg">
+        </div>
+      </div>
+    </section>
+    <section id="exhibitions" class="hidden">
+      <h2>Διακρίσεις</h2>      
+      <table>
+        <thead>
+          <tr>
+            <th>Έτος</th>
+            <th>Αγώνισμα</th>
+            <th>Τοποθεσία</th>
+            <th>Χώρα</th>
+            <th>Άθλημα</th>
+            <th>Μετάλιο</th>
+            <th>Αποτέλεσμα</th>
+            <th>Σύνδεσμοι</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+
+        </tbody>
+      </table>
+    </section>
+    <section id="links" class="hidden">
+      <h2>Σύνδεσμοι</h2>
+      <p>Επιλέξτε συνδέσμους για internet-πόρους</p>
+    </section>
+    <section id="sundesmoi" class="hidden">
+      <table >
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody id="sundesmoi-table-body">
+        </tbody>
+      </table>
+    </section>
+    <section id="admin" class="hidden">
+      <h2>Επίλεξτε μια επιλογή από το πλευρικό μενου</h2>
+    </section>
+
+    <section id="login" class="hidden">
+      <h3>Σύνδεση ως Διαχειριστής</h3>
+      <form id="login-form" action="/login" method="POST">
+        <div class="form-group">
+          <label for="username">Όνομα Χρήστη:</label>
+          <input type="text" id="username" name="username" placeholder="Εισάγετε το όνομα χρήστη" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Κωδικός:</label>
+          <input type="password" id="password" name="password" placeholder="Εισάγετε τον κωδικό" required>
+        </div>
+        <button type="submit">Σύνδεση</button>
+      </form>
+    </section>
+    
+    <div id="logout" class="hidden">
+      <button id="logout-button" class="logout-btn hidden" onclick="logout()">Αποσύνδεση</button>
+    </div>
+
+    <section id="exhibitions-management" class="hidden">
+      <h3>Διαχείριση Φωτογραφιών</h3>
+      
+      <form id="exhibition-form" onsubmit="addExhibition(event)">
+        <div class="form-group">
+          <label for="year">Έτος:</label>
+          <input type="number" id="year" name="year" required>
+        </div>
+        <div class="form-group">
+          <label for="competition">Αγώνισμα:</label>
+          <input type="text" id="competition" name="competition" required>
+        </div>
+        <div class="form-group">
+          <label for="country">Χώρα:</label>
+          <input type="text" id="country" name="country" required>
+        </div>
+        <div class="form-group">
+          <label for="event">Αγώνισμα:</label>
+          <input type="text" id="event" name="event" required>
+        </div>
+        <div class="form-group">
+          <label for="medal">Μετάλιο:</label>
+          <input type="text" id="medal" name="medal" required>
+        </div>
+        <div class="form-group">
+          <label for="result">Αποτέλεσμα:</label>
+          <input type="text" id="result" name="result" required>
+        </div>
+        <div class="form-group">
+          <label for="links">Σύνδεσμος:</label>
+          <input type="url" id="links" name="links" required>
+        </div>
+        <button type="submit">Προσθήκη Διάκρισης</button>
+      </form>
+    
+      <div id="exhibitions-list">
+        <h4>Λίστα Διακρίσεων</h4>
+        <table id="exhibition-table">
+          
+        </table>
+      </div>
+    </section>
+    
+    
+    <section id="links-management" class="hidden">
+      <h3>Διαχείριση Συνδέσμων</h3>
+      
+      <form id="link-form" onsubmit="addLink(event)">
+        <div class="form-group">
+          <label for="link-title">Τίτλος Συνδέσμου:</label>
+          <input type="text" id="link-title" name="link-title" required>
+        </div>
+        <div class="form-group">
+          <label for="link-url">Διεύθυνση Συνδέσμου:</label>
+          <input type="url" id="link-url" name="link-url" required>
+        </div>
+        <div class="form-group">
+          <label for="link-description">Περιγραφή:</label>
+          <input type="text" id="link-description" name="link-description" required>
+        </div>
+        <button type="submit">Προσθήκη Συνδέσμου</button>
+      </form>
+    
+      <div id="links-list">
+        <h4>Λίστα Συνδέσμων</h4>
+        
+        
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+    
+  </main>
+
+  
+
+  <footer>
+    <p>Ευχαριστούμε για την επίσκεψη</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
